@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Xunit;
+using CheckoutKata.Services;
 
 namespace CheckoutKata.Tests
 {
@@ -17,7 +18,7 @@ namespace CheckoutKata.Tests
         public void GetTotalPrice_WhenNoItemsHaveBeenScanned_ShouldReturnZero()
         {
             // ARRANGE
-            ICheckout checkout = null!; // expected to fail
+            ICheckout checkout = new Checkout();
 
             // ACT
             var total = checkout.GetTotalPrice();
