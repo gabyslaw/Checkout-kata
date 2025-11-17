@@ -87,7 +87,79 @@ namespace CheckoutKata.Tests
             Assert.Equal(15, total);
         }
 
-    }
 
+
+        // --- SPECIAL PRICING TESTS ---
+
+        [Fact]
+        public void GetTotalPrice_WhenThreeAItemsScanned_ShouldApplySpecialPrice130()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("A");
+            checkout.Scan("A");
+            checkout.Scan("A");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(130, total);
+        }
+
+        [Fact]
+        public void GetTotalPrice_WhenFourAItemsScanned_ShouldApplySpecialPrice130PlusUnit50()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("A");
+            checkout.Scan("A");
+            checkout.Scan("A");
+            checkout.Scan("A");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(180, total); // 130 + 50
+        }
+
+        [Fact]
+        public void GetTotalPrice_WhenTwoBItemsScanned_ShouldApplySpecialPrice45()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("B");
+            checkout.Scan("B");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(45, total);
+        }
+
+        [Fact]
+        public void GetTotalPrice_WhenThreeBItemsScanned_ShouldApplySpecialPrice45PlusUnit30()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("B");
+            checkout.Scan("B");
+            checkout.Scan("B");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(75, total); // 45 + 30
+        }
+
+
+    }
 
 }
