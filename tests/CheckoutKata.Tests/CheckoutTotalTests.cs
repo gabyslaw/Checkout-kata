@@ -26,5 +26,68 @@ namespace CheckoutKata.Tests
             // ASSERT
             Assert.Equal(0, total);
         }
+
+        [Fact]
+        public void GetTotalPrice_WhenSingleAIsScanned_ShouldReturn50()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("A");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(50, total);
+        }
+
+        [Fact]
+        public void GetTotalPrice_WhenSingleBIsScanned_ShouldReturn30()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("B");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(30, total);
+        }
+
+        [Fact]
+        public void GetTotalPrice_WhenSingleCIsScanned_ShouldReturn20()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("C");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(20, total);
+        }
+
+        [Fact]
+        public void GetTotalPrice_WhenSingleDIsScanned_ShouldReturn15()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("D");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(15, total);
+        }
+
     }
+
+
 }
