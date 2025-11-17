@@ -32,7 +32,12 @@ namespace CheckoutKata.Services
 
         public void Scan(string item)
         {
-            // For now, simply record the item. I will do validation later
+            // Validate SKU before stroing it
+            if (!_unitPrices.ContainsKey(item))
+            {
+                throw new ArgumentException($"Unknown SKU '{item}'. No price defined.", nameof(item));
+            }
+
             _scannedItems.Add(item);
         }
 
