@@ -159,6 +159,71 @@ namespace CheckoutKata.Tests
             Assert.Equal(75, total); // 45 + 30
         }
 
+        [Fact]
+        public void GetTotalPrice_WhenMixedBABItemsAreScanned_ShouldReturn95()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("B");
+            checkout.Scan("A");
+            checkout.Scan("B");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(95, total); // B+B=45 (special), A=50 => 95
+        }
+
+        [Fact]
+        public void GetTotalPrice_WhenABAAScanned_ShouldReturn160()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("A");
+            checkout.Scan("B");
+            checkout.Scan("A");
+            checkout.Scan("A");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(160, total); // AAA = 130, B = 30 => 160
+        }
+
+
+        [Fact]
+        public void GetTotalPrice_WhenABCDScanned_ShouldReturn115()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            checkout.Scan("A");
+            checkout.Scan("B");
+            checkout.Scan("C");
+            checkout.Scan("D");
+
+            // Act
+            var total = checkout.GetTotalPrice();
+
+            // Assert
+            Assert.Equal(115, total);
+        }
+
+        [Fact]
+        public void Scan_WhenInvalidSKUIsProvided_ShouldThrowArgumentException()
+        {
+            // Arrange
+            ICheckout checkout = new Checkout();
+
+            // Act & Assert
+            var ex = Assert.Throws<ArgumentException>(() => checkout.Scan("Z"));
+            Assert.Contains("Unknown SKU", ex.Message);
+        }
+
 
     }
 
